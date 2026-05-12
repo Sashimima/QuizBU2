@@ -551,7 +551,9 @@ def create_demo_data():
         db.session.commit()
 
 if __name__ == '__main__':
+    import os
+    port = int(os.environ.get('PORT', 5000))
     with app.app_context():
         db.create_all()
         create_demo_data()
-    app.run(debug=True, host='127.0.0.1', port=5000)
+    app.run(debug=False, host='0.0.0.0', port=port)
